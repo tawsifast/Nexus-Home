@@ -222,7 +222,11 @@ export default function CustomNavbar() {
                     role="menuitem"
                     href={`${dashboardPath}/profile`}
                     onClick={() => setIsAvatarMenuOpen(false)}
-                    className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm text-slate-200 hover:text-white hover:bg-white/5 active:bg-white/10 transition"
+                    className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm transition border ${
+                      pathname === `${dashboardPath}/profile`
+                        ? "bg-gradient-to-r from-cyan-500/20 to-purple-600/20 border-cyan-500/30 text-cyan-300 font-semibold"
+                        : "border-transparent text-slate-200 hover:text-white hover:bg-white/5 active:bg-white/10"
+                    }`}
                   >
                     <IoPersonOutline className="text-cyan-400 text-base shrink-0" />
                     <span>My Profile</span>
@@ -232,7 +236,11 @@ export default function CustomNavbar() {
                     role="menuitem"
                     href={dashboardPath}
                     onClick={() => setIsAvatarMenuOpen(false)}
-                    className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm text-slate-200 hover:text-white hover:bg-white/5 active:bg-white/10 transition"
+                    className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm transition border ${
+                      pathname === dashboardPath
+                        ? "bg-gradient-to-r from-cyan-500/20 to-purple-600/20 border-cyan-500/30 text-cyan-300 font-semibold"
+                        : "border-transparent text-slate-200 hover:text-white hover:bg-white/5 active:bg-white/10"
+                    }`}
                   >
                     <IoGridOutline className="text-purple-400 text-base shrink-0" />
                     <span>My Dashboard</span>
@@ -257,7 +265,11 @@ export default function CustomNavbar() {
                     role="menuitem"
                     href="/signin"
                     onClick={() => setIsAvatarMenuOpen(false)}
-                    className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm text-slate-200 hover:text-white hover:bg-white/5 active:bg-white/10 transition"
+                    className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm transition border ${
+                      pathname === "/signin"
+                        ? "bg-gradient-to-r from-cyan-500/20 to-purple-600/20 border-cyan-500/30 text-cyan-300 font-semibold"
+                        : "border-transparent text-slate-200 hover:text-white hover:bg-white/5 active:bg-white/10"
+                    }`}
                   >
                     <IoLogInOutline className="text-cyan-400 text-base shrink-0" />
                     <span>Login</span>
@@ -267,7 +279,11 @@ export default function CustomNavbar() {
                     role="menuitem"
                     href="/signup"
                     onClick={() => setIsAvatarMenuOpen(false)}
-                    className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-white bg-gradient-to-r from-cyan-500/20 to-purple-600/20 border border-cyan-500/20 hover:from-cyan-500/30 hover:to-purple-600/30 active:scale-[0.98] transition"
+                    className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm transition border ${
+                      pathname === "/signup"
+                        ? "bg-gradient-to-r from-cyan-500/20 to-purple-600/20 border-cyan-500/30 text-cyan-300 font-semibold"
+                        : "border-transparent text-slate-200 hover:text-white hover:bg-white/5 active:bg-white/10"
+                    }`}
                   >
                     <IoPersonAddOutline className="text-purple-400 text-base shrink-0" />
                     <span>Register</span>
