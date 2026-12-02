@@ -183,23 +183,29 @@ export default function CustomNavbar() {
               aria-label="Account menu"
               aria-haspopup="menu"
               aria-expanded={isAvatarMenuOpen}
-              className="w-9 h-9 rounded-full flex items-center justify-center bg-white/5 border border-white/10 hover:border-cyan-400/50 hover:bg-white/10 active:scale-95 transition-all focus:outline-none focus:ring-2 focus:ring-cyan-400/50 cursor-pointer"
+              className={`w-9 h-9 p-[1.5px] rounded-full bg-gradient-to-br from-cyan-400 via-sky-500 to-purple-600 flex items-center justify-center active:scale-95 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-cyan-400/50 cursor-pointer ${
+                isAvatarMenuOpen
+                  ? "shadow-[0_0_18px_rgba(34,211,238,0.45)] scale-[1.03]"
+                  : "shadow-[0_0_12px_rgba(34,211,238,0.22)] hover:shadow-[0_0_16px_rgba(168,85,247,0.4)]"
+              }`}
             >
               {user ? (
-                <Avatar size="sm" className="w-8 h-8">
+                <Avatar size="sm" className="w-full h-full rounded-full overflow-hidden bg-[#0e1018]">
                   <Avatar.Image src={user?.image} alt={user?.name} />
-                  <Avatar.Fallback className="bg-gradient-to-tr from-cyan-400 to-purple-500 text-white font-bold text-xs">
+                  <Avatar.Fallback className="w-full h-full bg-gradient-to-br from-cyan-500/20 to-purple-600/30 bg-[#0e1018] text-cyan-300 font-bold text-xs">
                     {user?.name?.charAt(0).toUpperCase()}
                   </Avatar.Fallback>
                 </Avatar>
               ) : (
-                <IoPersonOutline className="text-lg text-slate-200" />
+                <span className="w-full h-full rounded-full bg-[#0e1018] flex items-center justify-center">
+                  <IoPersonOutline className="text-[17px] text-cyan-400" />
+                </span>
               )}
             </button>
 
             <div
               role="menu"
-              className={`absolute right-0 mt-2.5 w-52 rounded-2xl bg-[#0e1018]/95 backdrop-blur-xl border border-white/10 shadow-2xl shadow-black/60 p-1.5 z-50 origin-top-right transition-all duration-200 ${
+              className={`absolute right-0 mt-2.5 w-52 rounded-2xl bg-[#0d0e16]/95 backdrop-blur-xl border border-cyan-500/20 shadow-[0_20px_40px_-12px_rgba(0,0,0,0.75),0_0_20px_rgba(34,211,238,0.08)] p-1.5 z-50 origin-top-right transition-all duration-200 ${
                 isAvatarMenuOpen
                   ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
                   : "opacity-0 scale-95 -translate-y-1 pointer-events-none"
