@@ -57,7 +57,7 @@ const TenantProfilePage = async () => {
                       alt={profileData.name}
                       width={96}
                       height={96}
-                      className="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-300"
+                      className="w-full h-full object-cover grayscale-20 hover:grayscale-0 transition-all duration-300"
                     />
                   ) : (
                     <User className="size-10 text-slate-500" />
@@ -106,7 +106,7 @@ const TenantProfilePage = async () => {
             <h2 className="text-xs font-bold text-slate-400 uppercase tracking-wider font-sans">
               Identity Specifications Matrix
             </h2>
-            <div className="h-[1px] bg-white/5 flex-grow" />
+            <div className="h-px bg-white/5 grow" />
           </div>
 
           {/* Metric Information Grid */}

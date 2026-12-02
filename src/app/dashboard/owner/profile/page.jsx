@@ -43,13 +43,13 @@ const OwnerProfilePage = async () => {
           <div className="absolute bottom-0 right-1/4 w-72 h-72 bg-cyan-500/10 rounded-full blur-[100px] pointer-events-none" />
 
           {/* Banner-Matched Grid Pattern Overlay */}
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size-32px_32px] pointer-events-none" />
 
           <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             {/* Profile Picture (Styled to match your Banner's theme) */}
             <div className="flex flex-col sm:flex-row items-center sm:items-start md:items-center gap-5 text-center sm:text-left">
               {/* Neon Cyber-Rim Photo Frame */}
-              <div className="p-0.5 rounded-xl bg-gradient-to-br from-purple-500/30 to-cyan-500/30 border border-white/10 shadow-[0_0_20px_rgba(168,85,247,0.15)] backdrop-blur-sm shrink-0">
+              <div className="p-0.5 rounded-xl bg-linear-to-br from-purple-500/30 to-cyan-500/30 border border-white/10 shadow-[0_0_20px_rgba(168,85,247,0.15)] backdrop-blur-sm shrink-0">
                 <div className="size-24 rounded-lg bg-[#0a0a0f] overflow-hidden flex items-center justify-center border border-white/5">
                   {profileData.avatar ? (
                     <Image
@@ -57,7 +57,7 @@ const OwnerProfilePage = async () => {
                       alt={profileData.name}
                       width={96}
                       height={96}
-                      className="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-300"
+                      className="w-full h-full object-cover grayscale-20 hover:grayscale-0 transition-all duration-300"
                     />
                   ) : (
                     <User className="size-10 text-slate-500" />
@@ -88,7 +88,7 @@ const OwnerProfilePage = async () => {
 
                 {/* Clear & readable high-contrast text */}
                 <span className="text-slate-200 group-hover:text-white transition-colors duration-300">
-                  Access //{" "}
+                  Access {" "}
                   <span className="text-purple-300 group-hover:text-cyan-300 uppercase">
                     {profileData.role}
                   </span>
@@ -106,7 +106,7 @@ const OwnerProfilePage = async () => {
             <h2 className="text-xs font-bold text-slate-400 uppercase tracking-wider font-sans">
               Identity Specifications Matrix
             </h2>
-            <div className="h-[1px] bg-white/5 flex-grow" />
+            <div className="h-px bg-white/5 grow" />
           </div>
 
           {/* Metric Information Grid */}

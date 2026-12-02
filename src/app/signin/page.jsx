@@ -185,11 +185,11 @@ const SigninPage = () => {
           </div>
 
           {/* Demo Credentials Autofill Buttons */}
-          <div className="grid grid-cols-3 gap-2 w-full">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-2 w-full">
             <Button
               type="button"
               onPress={() => fillDemo(DEMO_ACCOUNTS[0].email, DEMO_ACCOUNTS[0].password)}
-              className="inline-flex items-center justify-center gap-1.5 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 px-2 py-2.5 rounded-xl text-[11px] font-bold tracking-wide transition-all active:scale-[0.98] cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-1.5 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 px-2 py-2.5 rounded-xl text-[11px] font-bold tracking-wide transition-all active:scale-[0.98] cursor-pointer"
             >
               <User className="size-3.5 shrink-0" />
               Tenant Demo
@@ -198,7 +198,7 @@ const SigninPage = () => {
             <Button
               type="button"
               onPress={() => fillDemo(DEMO_ACCOUNTS[1].email, DEMO_ACCOUNTS[1].password)}
-              className="inline-flex items-center justify-center gap-1.5 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 px-2 py-2.5 rounded-xl text-[11px] font-bold tracking-wide transition-all active:scale-[0.98] cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-1.5 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 px-2 py-2.5 rounded-xl text-[11px] font-bold tracking-wide transition-all active:scale-[0.98] cursor-pointer"
             >
               <Building2 className="size-3.5 shrink-0" />
               Owner Demo
@@ -207,7 +207,7 @@ const SigninPage = () => {
             <Button
               type="button"
               isDisabled
-              className="inline-flex items-center justify-center gap-1.5 bg-white/4 text-slate-600 border border-white/10 px-2 py-2.5 rounded-xl text-[11px] font-bold tracking-wide cursor-not-allowed opacity-60"
+              className="w-full inline-flex items-center justify-center gap-1.5 bg-white/4 text-slate-600 border border-white/10 px-2 py-2.5 rounded-xl text-[11px] font-bold tracking-wide cursor-not-allowed opacity-60"
             >
               <ShieldCheck className="size-3.5 shrink-0" />
               Admin Demo
