@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 // ✅ শুধুমাত্র Avatar এবং Button হিরোইউআই থেকে ইম্পোর্ট করা হয়েছে
@@ -8,6 +8,8 @@ import { Avatar, Button } from "@heroui/react";
 import { authClient } from "@/lib/auth-client";
 import { 
   IoLogOutOutline, 
+  IoLogInOutline,
+  IoPersonAddOutline,
   IoGridOutline, 
   IoPersonOutline, 
   IoMenuOutline, 
@@ -24,11 +26,36 @@ const getDashboardPath = (role) => {
 
 export default function CustomNavbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false); // মোবাইল ড্রয়ার কন্ট্রোল স্টেট
+  const [isAvatarMenuOpen, setIsAvatarMenuOpen] = useState(false);
+  const avatarMenuRef = useRef(null);
   const pathname = usePathname();
   const { data: session } = authClient?.useSession();
   const user = session?.user;
   const userRole = user?.role || "tenant";
   const dashboardPath = getDashboardPath(userRole);
+
+  useEffect(() => {
+    const handleOutsideClick = (event) => {
+      if (avatarMenuRef.current && !avatarMenuRef.current.contains(event.target)) {
+        setIsAvatarMenuOpen(false);
+      }
+    };
+
+    const handleEscape = (event) => {
+      if (event.key === "Escape") {
+        setIsAvatarMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("touchstart", handleOutsideClick);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("touchstart", handleOutsideClick);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
 
   const navLinks = [
     { label: "Home", href: "/" },
@@ -45,23 +72,29 @@ export default function CustomNavbar() {
 
   return (
     <nav className="sticky top-0 left-0 w-full h-16 z-50 backdrop-blur-md bg-[#0a0a0f]/80 border-b border-white/5 text-white select-none">
-      <div className="max-w-[1280px] mx-auto h-full px-6 flex items-center justify-between">
+      <div className="max-w-[1280px] mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-2">
         
         {/* Left Side: Mobile Toggle + Logo */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
           {/* কাস্টম মোবাইল হ্যামবার্গার বাটন */}
           <button 
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="sm:hidden text-white text-2xl focus:outline-none focus:text-cyan-400 transition"
+            type="button"
+            onClick={() => {
+              setIsAvatarMenuOpen(false);
+              setIsMenuOpen(!isMenuOpen);
+            }}
+            aria-label="Toggle navigation menu"
+            aria-expanded={isMenuOpen}
+            className="sm:hidden shrink-0 text-white text-2xl focus:outline-none focus:text-cyan-400 transition"
           >
             {isMenuOpen ? <IoCloseOutline /> : <IoMenuOutline />}
           </button>
 
-          <Link href="/" className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-400 to-purple-600 flex items-center justify-center text-white font-black text-lg">
+          <Link href="/" className="flex items-center gap-2 shrink-0">
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gradient-to-br from-cyan-400 to-purple-600 flex items-center justify-center text-white font-black text-base sm:text-lg shrink-0">
               N
             </div>
-            <span className="font-bold tracking-wider text-white text-lg uppercase">
+            <span className="font-bold tracking-wider text-white text-base sm:text-lg uppercase whitespace-nowrap">
               Nexus<span className="text-cyan-400">Home</span>
             </span>
           </Link>
@@ -91,50 +124,152 @@ export default function CustomNavbar() {
         </div>
 
         {/* Right Side: Auth Controls */}
-        <div className="flex items-center gap-4">
-          {user ? (
-            <div className="flex items-center gap-3">
-              {/* ইউজার প্রোফাইল ইমেজ (HeroUI Avatar) */}
-              <Avatar size="sm" className="w-8 h-8 sm:w-9 sm:h-9">
-                <Avatar.Image src={user?.image} alt={user?.name} />
-                <Avatar.Fallback className="bg-gradient-to-tr from-cyan-400 to-purple-500 text-white font-bold text-xs">
-                  {user?.name?.charAt(0).toUpperCase()}
-                </Avatar.Fallback>
-              </Avatar>
+        <div className="flex items-center gap-4 shrink-0">
+          {/* Desktop / Tablet (768px+): Exact Existing Layout */}
+          <div className="hidden md:flex items-center gap-4">
+            {user ? (
+              <div className="flex items-center gap-3">
+                {/* ইউজার প্রোফাইল ইমেজ (HeroUI Avatar) */}
+                <Avatar size="sm" className="w-8 h-8 sm:w-9 sm:h-9">
+                  <Avatar.Image src={user?.image} alt={user?.name} />
+                  <Avatar.Fallback className="bg-gradient-to-tr from-cyan-400 to-purple-500 text-white font-bold text-xs">
+                    {user?.name?.charAt(0).toUpperCase()}
+                  </Avatar.Fallback>
+                </Avatar>
 
-              {/* ডেটা ডেকোরেশন (Desktop Only) */}
-              <div className="hidden sm:flex flex-col leading-tight">
-                <span className="text-sm font-semibold text-white">
-                  Welcome, {user?.name}
-                </span>
-                <span className="text-[10px] text-cyan-400 uppercase tracking-widest">
-                  {userRole}
-                </span>
-              </div>
+                {/* ডেটা ডেকোরেশন (Desktop Only) */}
+                <div className="hidden sm:flex flex-col leading-tight">
+                  <span className="text-sm font-semibold text-white">
+                    Welcome, {user?.name}
+                  </span>
+                  <span className="text-[10px] text-cyan-400 uppercase tracking-widest">
+                    {userRole}
+                  </span>
+                </div>
 
-              {/* সাইন আউট বাটন (HeroUI Button) */}
-              <Button
-                onClick={handleSignOut}
-                className="hidden sm:flex bg-white/5 border border-white/10 hover:bg-rose-500/10 hover:border-rose-500/30 text-rose-400 font-medium text-xs rounded-xl px-4 h-9 flex items-center gap-1.5"
-              >
-                <IoLogOutOutline size={15} /> Logout
-              </Button>
-            </div>
-          ) : (
-            <div className="flex items-center gap-2 sm:gap-4">
-              <Link href="/signin" className="text-sm text-slate-300 hover:text-white">
-                Login
-              </Link>
-              <Link href="/signup">
+                {/* সাইন আউট বাটন (HeroUI Button) */}
                 <Button
-                  className="bg-gradient-to-r from-cyan-500 to-purple-600 text-white"
-                  size="sm"
+                  onClick={handleSignOut}
+                  className="hidden sm:flex bg-white/5 border border-white/10 hover:bg-rose-500/10 hover:border-rose-500/30 text-rose-400 font-medium text-xs rounded-xl px-4 h-9 flex items-center gap-1.5"
                 >
-                  Register
+                  <IoLogOutOutline size={15} /> Logout
                 </Button>
-              </Link>
+              </div>
+            ) : (
+              <div className="flex items-center gap-2 sm:gap-4">
+                <Link href="/signin" className="text-sm text-slate-300 hover:text-white">
+                  Login
+                </Link>
+                <Link href="/signup">
+                  <Button
+                    className="bg-gradient-to-r from-cyan-500 to-purple-600 text-white"
+                    size="sm"
+                  >
+                    Register
+                  </Button>
+                </Link>
+              </div>
+            )}
+          </div>
+
+          {/* Mobile (below 768px): Clickable Avatar Dropdown */}
+          <div ref={avatarMenuRef} className="relative md:hidden">
+            <button
+              type="button"
+              onClick={() => {
+                setIsMenuOpen(false);
+                setIsAvatarMenuOpen((prev) => !prev);
+              }}
+              aria-label="Account menu"
+              aria-haspopup="menu"
+              aria-expanded={isAvatarMenuOpen}
+              className="w-9 h-9 rounded-full flex items-center justify-center bg-white/5 border border-white/10 hover:border-cyan-400/50 hover:bg-white/10 active:scale-95 transition-all focus:outline-none focus:ring-2 focus:ring-cyan-400/50 cursor-pointer"
+            >
+              {user ? (
+                <Avatar size="sm" className="w-8 h-8">
+                  <Avatar.Image src={user?.image} alt={user?.name} />
+                  <Avatar.Fallback className="bg-gradient-to-tr from-cyan-400 to-purple-500 text-white font-bold text-xs">
+                    {user?.name?.charAt(0).toUpperCase()}
+                  </Avatar.Fallback>
+                </Avatar>
+              ) : (
+                <IoPersonOutline className="text-lg text-slate-200" />
+              )}
+            </button>
+
+            <div
+              role="menu"
+              className={`absolute right-0 mt-2.5 w-52 rounded-2xl bg-[#0e1018]/95 backdrop-blur-xl border border-white/10 shadow-2xl shadow-black/60 p-1.5 z-50 origin-top-right transition-all duration-200 ${
+                isAvatarMenuOpen
+                  ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
+                  : "opacity-0 scale-95 -translate-y-1 pointer-events-none"
+              }`}
+            >
+              {user ? (
+                <div className="space-y-1">
+                  <div className="px-3 py-2 border-b border-white/5 mb-1">
+                    <p className="text-xs font-semibold text-white truncate">{user?.name}</p>
+                    <p className="text-[10px] text-cyan-400 uppercase tracking-wider">{userRole}</p>
+                  </div>
+
+                  <Link
+                    role="menuitem"
+                    href={`${dashboardPath}/profile`}
+                    onClick={() => setIsAvatarMenuOpen(false)}
+                    className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm text-slate-200 hover:text-white hover:bg-white/5 active:bg-white/10 transition"
+                  >
+                    <IoPersonOutline className="text-cyan-400 text-base shrink-0" />
+                    <span>My Profile</span>
+                  </Link>
+
+                  <Link
+                    role="menuitem"
+                    href={dashboardPath}
+                    onClick={() => setIsAvatarMenuOpen(false)}
+                    className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm text-slate-200 hover:text-white hover:bg-white/5 active:bg-white/10 transition"
+                  >
+                    <IoGridOutline className="text-purple-400 text-base shrink-0" />
+                    <span>My Dashboard</span>
+                  </Link>
+
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setIsAvatarMenuOpen(false);
+                      handleSignOut();
+                    }}
+                    className="flex items-center gap-2.5 w-full px-3 py-2.5 rounded-xl text-sm text-rose-400 hover:bg-rose-500/10 active:bg-rose-500/20 transition text-left cursor-pointer"
+                  >
+                    <IoLogOutOutline className="text-base shrink-0" />
+                    <span>Logout</span>
+                  </button>
+                </div>
+              ) : (
+                <div className="space-y-1">
+                  <Link
+                    role="menuitem"
+                    href="/signin"
+                    onClick={() => setIsAvatarMenuOpen(false)}
+                    className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm text-slate-200 hover:text-white hover:bg-white/5 active:bg-white/10 transition"
+                  >
+                    <IoLogInOutline className="text-cyan-400 text-base shrink-0" />
+                    <span>Login</span>
+                  </Link>
+
+                  <Link
+                    role="menuitem"
+                    href="/signup"
+                    onClick={() => setIsAvatarMenuOpen(false)}
+                    className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-white bg-gradient-to-r from-cyan-500/20 to-purple-600/20 border border-cyan-500/20 hover:from-cyan-500/30 hover:to-purple-600/30 active:scale-[0.98] transition"
+                  >
+                    <IoPersonAddOutline className="text-purple-400 text-base shrink-0" />
+                    <span>Register</span>
+                  </Link>
+                </div>
+              )}
             </div>
-          )}
+          </div>
         </div>
       </div>
 
